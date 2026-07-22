@@ -77,6 +77,5 @@ namespace Unity.Entities.Racing.Common
         public bool InRace => State == PlayerState.Race;
         public bool HasFinished => State == PlayerState.Finished;
         public bool IsCelebrating => State == PlayerState.CelebrationIdle;
-        public bool BrokenBuild => this.NonExistentMethod();
     }
 }
