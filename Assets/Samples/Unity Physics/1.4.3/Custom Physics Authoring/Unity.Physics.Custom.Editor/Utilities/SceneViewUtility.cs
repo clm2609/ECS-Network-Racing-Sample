@@ -1,10 +1,12 @@
 using System;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 
 namespace Unity.Physics.Editor
 {
+    [NoAutoStaticsCleanup]
     static class SceneViewUtility
     {
         static class Styles

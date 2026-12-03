@@ -1,11 +1,13 @@
 using System;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
 namespace Unity.Physics.Editor
 {
+    [NoAutoStaticsCleanup]
     class BeveledBoxBoundsHandle : BoxBoundsHandle
     {
         public float bevelRadius

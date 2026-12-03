@@ -2,7 +2,7 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities.Racing.Common;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Physics;
 using Unity.Physics.GraphicsIntegration;
 using Unity.Transforms;
@@ -16,7 +16,7 @@ namespace Unity.Entities.Racing.Gameplay
     [BurstCompile]
     [WithAll(typeof(Simulate))]
     [WithAll(typeof(VehicleChassis))]
-    [WithAll(typeof(GhostOwner))]
+    [WithAll(typeof(Unity.Netcode.GhostOwner))]
     [WithAll(typeof(Player))]
     [WithAll(typeof(Rank))]
     public partial struct DisableSmoothingJob : IJobEntity
@@ -30,7 +30,7 @@ namespace Unity.Entities.Racing.Gameplay
 
     [BurstCompile]
     [WithAll(typeof(Simulate))]
-    [WithAll(typeof(GhostOwner))]
+    [WithAll(typeof(Unity.Netcode.GhostOwner))]
     [WithAll(typeof(Player))]
     [WithAll(typeof(Rank))]
     public partial struct TeleportPlayersJob : IJobEntity
@@ -91,7 +91,7 @@ namespace Unity.Entities.Racing.Gameplay
         public void OnCreate(ref SystemState state)
         {
             m_ResetCarQuery = state.GetEntityQuery(ComponentType.ReadOnly<ResetCarRPC>(),
-                ComponentType.ReadOnly<ReceiveRpcCommandRequest>());
+                ComponentType.ReadOnly<Unity.Netcode.ReceiveRpcCommandRequest>());
             state.RequireForUpdate(m_ResetCarQuery);
         }
 
@@ -102,7 +102,7 @@ namespace Unity.Entities.Racing.Gameplay
             foreach (var request in requests)
             {
                 foreach (var (ghostOwner, reset) in 
-                         Query<RefRO<GhostOwner>,RefRW<Reset>>()
+                         Query<RefRO<Unity.Netcode.GhostOwner>,RefRW<Reset>>()
                              .WithAll<Player>()
                              .WithAll<Rank>())
                 {

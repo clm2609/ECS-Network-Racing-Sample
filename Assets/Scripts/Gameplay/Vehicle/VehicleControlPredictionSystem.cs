@@ -1,5 +1,5 @@
 using Unity.Burst;
-using Unity.NetCode;
+
 using Unity.Physics;
 using Unity.Vehicles;
 
@@ -10,8 +10,8 @@ namespace Unity.Entities.Racing.Gameplay
     /// https://docs.unity3d.com/Packages/com.unity.vehicles@0.1/manual/networking.html
     /// </summary>
     [BurstCompile]
-    [UpdateInGroup(typeof(PredictedSimulationSystemGroup), OrderFirst = true)]
-    [UpdateBefore(typeof(PredictedFixedStepSimulationSystemGroup))]
+    [UpdateInGroup(typeof(Unity.Netcode.PredictedSimulationSystemGroup), OrderFirst = true)]
+    [UpdateBefore(typeof(Unity.Netcode.PredictedFixedStepSimulationSystemGroup))]
     [WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation | WorldSystemFilterFlags.ServerSimulation)]
     public partial struct VehicleControlPredictionSystem : ISystem
     {

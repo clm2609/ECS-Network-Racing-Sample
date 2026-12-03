@@ -1,5 +1,5 @@
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using UnityEngine;
 using static Unity.Entities.SystemAPI;
@@ -57,7 +57,7 @@ namespace Unity.Entities.Racing.Gameplay
             {
                 // Search the next car in the Rank
                 foreach (var (rank, entity) in Query<RefRO<Rank>>()
-                             .WithAll<GhostOwner>()
+                             .WithAll<Unity.Netcode.GhostOwner>()
                              .WithAll<Player>().WithEntityAccess())
                 {
                     if (rank.ValueRO.Value == race.PlayersFinished + 1)

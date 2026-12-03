@@ -3,7 +3,7 @@ using Unity.Collections;
 using Unity.Entities.Racing.Common;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using static Unity.Entities.SystemAPI;
 
@@ -80,7 +80,7 @@ namespace Unity.Entities.Racing.Gameplay
     /// </summary>
     [BurstCompile]
     [WithAll(typeof(Simulate))]
-    [WithAll(typeof(GhostOwner))]
+    [WithAll(typeof(Unity.Netcode.GhostOwner))]
     [WithAll(typeof(Rank))]
     public partial struct CheckPlayerFinishedJob : IJobEntity
     {

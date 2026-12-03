@@ -1,6 +1,6 @@
 using Unity.Collections;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 
 namespace Unity.Entities.Racing.Common
 {
@@ -25,7 +25,7 @@ namespace Unity.Entities.Racing.Common
     /// <summary>
     /// RPC, to be sent to the server to spawn a player.
     /// </summary>
-    public struct SpawnPlayerRequest : IRpcCommand
+    public struct SpawnPlayerRequest : Unity.Netcode.IRpcCommand
     {
         public FixedString64Bytes Name;
         public int Id;

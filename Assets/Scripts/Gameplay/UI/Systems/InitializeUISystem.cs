@@ -1,5 +1,5 @@
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -14,7 +14,7 @@ namespace Unity.Entities.Racing.Gameplay
 
         public void OnCreate(ref SystemState state)
         {
-            state.RequireForUpdate<NetworkId>();
+            state.RequireForUpdate<Unity.Netcode.NetworkId>();
         }
 
         public void OnUpdate(ref SystemState state)
@@ -26,24 +26,24 @@ namespace Unity.Entities.Racing.Gameplay
                 return;
 
             var entityManager = state.EntityManager;
-            var networkId = GetSingleton<NetworkId>().Value;
+            var networkId = GetSingleton<Unity.Netcode.NetworkId>().Value;
 
             HUDController.CancelStartButton.clicked += () =>
             {
                 PlayerAudioManager.Instance.PlayClick();
-                entityManager.CreateEntity(typeof(CancelPlayerReadyRPC), typeof(SendRpcCommandRequest));
+                entityManager.CreateEntity(typeof(CancelPlayerReadyRPC), typeof(Unity.Netcode.SendRpcCommandRequest));
             };
 
             HUDController.ResetCarButton.clicked += () =>
             {
-                var requestEntity = entityManager.CreateEntity(typeof(SendRpcCommandRequest));
+                var requestEntity = entityManager.CreateEntity(typeof(Unity.Netcode.SendRpcCommandRequest));
                 entityManager.AddComponentData(requestEntity, new ResetCarRPC {Id = networkId});
                 PlayerAudioManager.Instance.PlayClick();
             };
             
             HUDController.StartRaceButton.clicked += () =>
             {
-                entityManager.CreateEntity(typeof(PlayersReadyRPC), typeof(SendRpcCommandRequest));
+                entityManager.CreateEntity(typeof(PlayersReadyRPC), typeof(Unity.Netcode.SendRpcCommandRequest));
                 PlayerAudioManager.Instance.PlayClick();
             };
 

@@ -2,7 +2,7 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities.Racing.Common;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using static Unity.Entities.SystemAPI;
 
@@ -31,7 +31,7 @@ namespace Unity.Entities.Racing.Gameplay
 
     [BurstCompile]
     [WithAll(typeof(Simulate))]
-    [WithAll(typeof(GhostOwner))]
+    [WithAll(typeof(Unity.Netcode.GhostOwner))]
     [WithAll(typeof(Player))]
     [WithAll(typeof(Rank))]
     public partial struct VehicleFlipChecker : IJobEntity
@@ -65,7 +65,7 @@ namespace Unity.Entities.Racing.Gameplay
             var levelBounds = GetSingleton<LevelBounds>();
             foreach (var (localToWorld, reset) 
                      in Query<RefRO<LocalToWorld>, RefRW<Reset>>()
-                         .WithAll<GhostOwner>()
+                         .WithAll<Unity.Netcode.GhostOwner>()
                          .WithAll<Player>()
                          .WithAll<Rank>())
             {

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -92,11 +92,11 @@ namespace Unity.Entities.Racing.Gameplay
 #endif
 
             // Connect to Server of Create Client & Server
-            if (ClientServerBootstrap.RequestedPlayType == ClientServerBootstrap.PlayType.ClientAndServer)
+            if (Unity.Netcode.ClientServerBootstrap.RequestedPlayType == Unity.Netcode.ClientServerBootstrap.PlayType.ClientAndServer)
             {
                 ServerConnectionUtils.StartClientServer(PlayerInfoController.Instance.Port);
             }
-            else if (ClientServerBootstrap.RequestedPlayType == ClientServerBootstrap.PlayType.Client)
+            else if (Unity.Netcode.ClientServerBootstrap.RequestedPlayType == Unity.Netcode.ClientServerBootstrap.PlayType.Client)
             {
                 ServerConnectionUtils.ConnectToServer(PlayerInfoController.Instance.Ip,
                     PlayerInfoController.Instance.Port);

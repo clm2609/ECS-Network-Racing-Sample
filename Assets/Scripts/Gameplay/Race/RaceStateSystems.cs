@@ -1,6 +1,6 @@
 using Unity.Burst;
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using UnityEngine;
 using static Unity.Entities.SystemAPI;
 
@@ -37,7 +37,7 @@ namespace Unity.Entities.Racing.Gameplay
                      in Query<RefRW<Reset>, RefRW<LapProgress>>()
                          .WithAll<Player>()
                          .WithAll<Rank>()
-                         .WithAll<GhostOwner>())
+                         .WithAll<Unity.Netcode.GhostOwner>())
             {
                 reset.ValueRW.SetTargetTransform(spawnPointBuffer[index].TrackPosition, spawnPointBuffer[index].TrackRotation);
                 index++;
@@ -137,7 +137,7 @@ namespace Unity.Entities.Racing.Gameplay
             var playersFinished = 0;
             foreach (var player in Query<RefRO<Player>>()
                          .WithAll<Rank>()
-                         .WithAll<GhostOwner>())
+                         .WithAll<Unity.Netcode.GhostOwner>())
             {
                 if (player.ValueRO.HasFinished)
                 {
@@ -219,7 +219,7 @@ namespace Unity.Entities.Racing.Gameplay
                      in Query<RefRW<Player>, RefRW<LapProgress>>()
                          .WithAll<Player>()
                          .WithAll<Rank>()
-                         .WithAll<GhostOwner>())
+                         .WithAll<Unity.Netcode.GhostOwner>())
             {
                 if (player.ValueRO.IsCelebrating && lapProgress.ValueRO.CelebrationIdleDelay <= 0)
                 {

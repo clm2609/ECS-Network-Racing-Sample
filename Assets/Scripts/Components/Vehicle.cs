@@ -1,5 +1,5 @@
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Physics;
 using Unity.Vehicles;
 
@@ -13,7 +13,7 @@ namespace Unity.Entities.Racing.Common
     public struct VehicleChassis : IComponentData
     {
         public CollisionCategories CollisionMask;
-        [GhostField(Quantization = 10000)] public float DownForce;
+        [Unity.Netcode.GhostField(Quantization = 10000)] public float DownForce;
     }
 
 
@@ -21,70 +21,70 @@ namespace Unity.Entities.Racing.Common
     /// The ghost variants (VehicleControlData_GhostVariant, WheelOnVehicle_GhostVariant) are required to update wheel visuals.
     /// See: https://docs.unity3d.com/Packages/com.unity.vehicles@0.1/manual/networking.html 
     /// </summary>
-    [GhostComponentVariation(typeof(VehicleControlData))]
+    [Unity.Netcode.GhostComponentVariation(typeof(VehicleControlData))]
     public struct VehicleControlData_GhostVariant
     {
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float SteeringPosition;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public int TransmissionCurrentGear;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float TransmissionCurrentGearRatio;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float EngineAngularVelocity;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public bool EngineIsRunning;
     }
 
-    [GhostComponentVariation(typeof(WheelOnVehicle))]
+    [Unity.Netcode.GhostComponentVariation(typeof(WheelOnVehicle))]
     public struct WheelOnVehicle_GhostVariant
     {
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public int WheelProtectorChildColliderIndex;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public RigidTransform SuspensionLocalTransform;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public Entity AxlePairedWheelEntity;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public int AxlePairedWheelIndex;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public Entity Entity;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public float MotorTorque;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public float BrakeTorque;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public float AngularVelocityLimit;
 
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float SteerAngle;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float AngularVelocity;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float RotationAngle;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float SuspensionLength;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public float VisualSuspensionLength;
 
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public bool IsGrounded;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public ColliderCastHit WheelHit;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public float3 SuspensionImpulse;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public float3 FrictionImpulse;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float2 FrictionSlip;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public float2 FrictionSpeed;
 
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public bool StaticFrictionReferenceIsSet;
-        [GhostField()]
+        [Unity.Netcode.GhostField()]
         public float3 StaticFrictionRefPosition;
-        [GhostField(SendData = false)]
+        [Unity.Netcode.GhostField(SendData = false)]
         public bool DisableStaticFrictionSingleFrame;
     }
 

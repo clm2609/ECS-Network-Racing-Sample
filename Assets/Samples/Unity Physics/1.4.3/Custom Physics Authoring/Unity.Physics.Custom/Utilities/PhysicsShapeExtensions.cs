@@ -6,10 +6,12 @@ using Unity.Collections.LowLevel.Unsafe;
 using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Unity.Physics.Authoring
 {
     // put static UnityObject buffers in separate utility class so other methods can Burst compile
+    [NoAutoStaticsCleanup]
     static class PhysicsShapeExtensions_NonBursted
     {
         internal static readonly List<PhysicsBodyAuthoring> s_PhysicsBodiesBuffer = new List<PhysicsBodyAuthoring>(16);
@@ -35,7 +37,6 @@ namespace Unity.Physics.Authoring
 
         internal static Material GetMaterial(this PhysicsShapeAuthoring shape)
         {
-            // TODO: TBD how we will author editor content for other shape flags
             return new Material
             {
                 Friction = shape.Friction.Value,
@@ -44,7 +45,7 @@ namespace Unity.Physics.Authoring
                 RestitutionCombinePolicy = shape.Restitution.CombineMode,
                 CollisionResponse = shape.CollisionResponse,
                 CustomTags = shape.CustomTags.Value,
-                EnableDetailedStaticMeshCollision = shape.DetailedStaticMeshCollision.Value
+                EnableDetailedStaticMeshCollision = shape.DetailedStaticMeshCollision.Value,
             };
         }
 

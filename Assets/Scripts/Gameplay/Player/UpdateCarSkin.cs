@@ -2,7 +2,7 @@
 using Unity.Collections;
 using Unity.Entities.Racing.Common;
 using Unity.Jobs;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using static Unity.Entities.SystemAPI;
 
@@ -34,7 +34,7 @@ namespace Unity.Entities.Racing.Gameplay
             foreach (var (skin, entity) in Query<RefRO<Skin>>()
                          .WithAll<Player>()
                          .WithAll<Rank>()
-                         .WithAll<GhostOwner>().WithEntityAccess()
+                         .WithAll<Unity.Netcode.GhostOwner>().WithEntityAccess()
                          .WithNone<HasVisual>())
             {
                 var visual = commandBuffer.Instantiate(skinBuffer[skin.ValueRO.Id].VisualEntity);
@@ -91,7 +91,7 @@ namespace Unity.Entities.Racing.Gameplay
             foreach (var (skin, entity) in Query<RefRW<Skin>>()
                          .WithAll<Player>()
                          .WithAll<Rank>()
-                         .WithAll<GhostOwner>().WithEntityAccess())
+                         .WithAll<Unity.Netcode.GhostOwner>().WithEntityAccess())
             {
                 if (!skin.ValueRO.NeedUpdate)
                 {

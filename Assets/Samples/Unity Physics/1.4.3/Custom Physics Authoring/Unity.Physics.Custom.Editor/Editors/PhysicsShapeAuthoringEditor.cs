@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
@@ -9,6 +8,7 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Physics.Authoring;
 using Unity.Physics.Extensions;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
@@ -16,7 +16,7 @@ using UnityEngine;
 namespace Unity.Physics.Editor
 {
     [CustomEditor(typeof(PhysicsShapeAuthoring))]
-    [CanEditMultipleObjects]
+    [CanEditMultipleObjects][NoAutoStaticsCleanup]
     class PhysicsShapeAuthoringEditor : BaseEditor
     {
         static class Styles
@@ -24,42 +24,42 @@ namespace Unity.Physics.Editor
             const string k_Plural = "One or more selected objects";
             const string k_Singular = "This object";
 
-            public static readonly string GenericUndoMessage = L10n.Tr("Change Shape");
+            public static readonly string GenericUndoMessage = L10n.Tr("Change Shape", null);
             public static readonly string MultipleShapeTypesLabel =
-                L10n.Tr("Multiple shape types in current selection.");
+                L10n.Tr("Multiple shape types in current selection.", null);
             public static readonly string PreviewGenerationNotification =
-                L10n.Tr("Generating collision geometry preview...");
+                L10n.Tr("Generating collision geometry preview...", null);
 
             static readonly GUIContent k_FitToRenderMeshesLabel =
-                EditorGUIUtility.TrTextContent("Fit to Enabled Render Meshes");
+                L10n.TextContent("Fit to Enabled Render Meshes", null, null, null);
             static readonly GUIContent k_FitToRenderMeshesWarningLabelSg = new GUIContent(
                 k_FitToRenderMeshesLabel.text,
                 EditorGUIUtility.Load("console.warnicon") as Texture,
-                L10n.Tr($"{k_Singular} has non-uniform scale. Trying to fit the shape to render meshes might produce unexpected results.")
+                L10n.Tr($"{k_Singular} has non-uniform scale. Trying to fit the shape to render meshes might produce unexpected results.", null)
             );
             static readonly GUIContent k_FitToRenderMeshesWarningLabelPl = new GUIContent(
                 k_FitToRenderMeshesLabel.text,
                 EditorGUIUtility.Load("console.warnicon") as Texture,
-                L10n.Tr($"{k_Plural} has non-uniform scale. Trying to fit the shape to render meshes might produce unexpected results.")
+                L10n.Tr($"{k_Plural} has non-uniform scale. Trying to fit the shape to render meshes might produce unexpected results.", null)
             );
-            public static readonly GUIContent CenterLabel = EditorGUIUtility.TrTextContent("Center");
-            public static readonly GUIContent SizeLabel = EditorGUIUtility.TrTextContent("Size");
-            public static readonly GUIContent OrientationLabel = EditorGUIUtility.TrTextContent(
+            public static readonly GUIContent CenterLabel = L10n.TextContent("Center", null, null, null);
+            public static readonly GUIContent SizeLabel = L10n.TextContent("Size", null, null, null);
+            public static readonly GUIContent OrientationLabel = L10n.TextContent(
                 "Orientation", "Euler orientation in the shape's local space (ZXY order)."
-            );
-            public static readonly GUIContent CylinderSideCountLabel = EditorGUIUtility.TrTextContent("Side Count");
-            public static readonly GUIContent RadiusLabel = EditorGUIUtility.TrTextContent("Radius");
-            public static readonly GUIContent ForceUniqueLabel = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent CylinderSideCountLabel = L10n.TextContent("Side Count", null, null, null);
+            public static readonly GUIContent RadiusLabel = L10n.TextContent("Radius", null, null, null);
+            public static readonly GUIContent ForceUniqueLabel = L10n.TextContent(
                 "Force Unique",
                 "If set to true, then this object will always produce a unique collider for run-time during conversion. " +
                 "If set to false, then this object may share its collider data with other objects if they have the same inputs. " +
                 "You should enable this option if you plan to modify this instance's collider at run-time."
-            );
-            public static readonly GUIContent MaterialLabel = EditorGUIUtility.TrTextContent("Material");
-            public static readonly GUIContent SetRecommendedConvexValues = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent MaterialLabel = L10n.TextContent("Material", null, null, null);
+            public static readonly GUIContent SetRecommendedConvexValues = L10n.TextContent(
                 "Set Recommended Default Values",
                 "Set recommended values for convex hull generation parameters based on either render meshes or custom mesh."
-            );
+, null, null            );
 
             public static GUIContent GetFitToRenderMeshesLabel(int numTargets, MessageType status) =>
                 status >= MessageType.Warning
@@ -68,8 +68,8 @@ namespace Unity.Physics.Editor
 
             static readonly string[] k_NoGeometryWarning =
             {
-                L10n.Tr($"{k_Singular} has no enabled render meshes in its hierarchy and no custom mesh assigned."),
-                L10n.Tr($"{k_Plural} has no enabled render meshes in their hierarchies and no custom mesh assigned.")
+                L10n.Tr($"{k_Singular} has no enabled render meshes in its hierarchy and no custom mesh assigned.", null),
+                L10n.Tr($"{k_Plural} has no enabled render meshes in their hierarchies and no custom mesh assigned.", null)
             };
 
             public static string GetNoGeometryWarning(int numTargets) =>
@@ -77,8 +77,8 @@ namespace Unity.Physics.Editor
 
             static readonly string[] k_NonReadableGeometryWarning =
             {
-                L10n.Tr($"{k_Singular} has a non-readable mesh in its hierarchy. Move it into a sub-scene or assign a custom mesh with Read/Write enabled in its import settings if it needs to be converted at run-time."),
-                L10n.Tr($"{k_Plural} has a non-readable mesh in its hierarchy. Move it into a sub-scene or assign a custom mesh with Read/Write enabled in its import settings if it needs to be converted at run-time.")
+                L10n.Tr($"{k_Singular} has a non-readable mesh in its hierarchy. Move it into a sub-scene or assign a custom mesh with Read/Write enabled in its import settings if it needs to be converted at run-time.", null),
+                L10n.Tr($"{k_Plural} has a non-readable mesh in its hierarchy. Move it into a sub-scene or assign a custom mesh with Read/Write enabled in its import settings if it needs to be converted at run-time.", null)
             };
 
             public static string GetNonReadableGeometryWarning(int numTargets) =>
@@ -86,8 +86,8 @@ namespace Unity.Physics.Editor
 
             static readonly string[] k_MeshWithSkinnedPointsWarning =
             {
-                L10n.Tr($"{k_Singular} is a mesh based on its render geometry, but its render geometry includes skinned points. These points will be excluded from the automatically generated shape."),
-                L10n.Tr($"{k_Plural} is a mesh based on its render geometry, but its render geometry includes skinned points. These points will be excluded from the automatically generated shape.")
+                L10n.Tr($"{k_Singular} is a mesh based on its render geometry, but its render geometry includes skinned points. These points will be excluded from the automatically generated shape.", null),
+                L10n.Tr($"{k_Plural} is a mesh based on its render geometry, but its render geometry includes skinned points. These points will be excluded from the automatically generated shape.", null)
             };
 
             public static string GetMeshWithSkinnedPointsWarning(int numTargets) =>
@@ -95,25 +95,25 @@ namespace Unity.Physics.Editor
 
             static readonly string[] k_StaticColliderStatusMessage =
             {
-                L10n.Tr($"{k_Singular} will be considered static. Add a {ObjectNames.NicifyVariableName(typeof(PhysicsBodyAuthoring).Name)} component if you will move it at run-time."),
-                L10n.Tr($"{k_Plural} will be considered static. Add a {ObjectNames.NicifyVariableName(typeof(PhysicsBodyAuthoring).Name)} component if you will move them at run-time.")
+                L10n.Tr($"{k_Singular} will be considered static. Add a {ObjectNames.NicifyVariableName(typeof(PhysicsBodyAuthoring).Name)} component if you will move it at run-time.", null),
+                L10n.Tr($"{k_Plural} will be considered static. Add a {ObjectNames.NicifyVariableName(typeof(PhysicsBodyAuthoring).Name)} component if you will move them at run-time.", null)
             };
 
             public static string GetStaticColliderStatusMessage(int numTargets) =>
                 numTargets == 1 ? k_StaticColliderStatusMessage[0] : k_StaticColliderStatusMessage[1];
 
             public static readonly string BoxCapsuleSuggestion =
-                L10n.Tr($"Target {ShapeType.Box} has uniform size on its two short axes and a large convex radius. Consider using a {ShapeType.Capsule} instead.");
+                L10n.Tr($"Target {ShapeType.Box} has uniform size on its two short axes and a large convex radius. Consider using a {ShapeType.Capsule} instead.", null);
             public static readonly string BoxPlaneSuggestion =
-                L10n.Tr($"Target {ShapeType.Box} is flat. Consider using a {ShapeType.Plane} instead.");
+                L10n.Tr($"Target {ShapeType.Box} is flat. Consider using a {ShapeType.Plane} instead.", null);
             public static readonly string BoxSphereSuggestion =
-                L10n.Tr($"Target {ShapeType.Box} has uniform size and large convex radius. Consider using a {ShapeType.Sphere} instead.");
+                L10n.Tr($"Target {ShapeType.Box} has uniform size and large convex radius. Consider using a {ShapeType.Sphere} instead.", null);
             public static readonly string CapsuleSphereSuggestion =
-                L10n.Tr($"Target {ShapeType.Capsule}'s diameter is equal to its height. Consider using a {ShapeType.Sphere} instead.");
+                L10n.Tr($"Target {ShapeType.Capsule}'s diameter is equal to its height. Consider using a {ShapeType.Sphere} instead.", null);
             public static readonly string CylinderCapsuleSuggestion =
-                L10n.Tr($"Target {ShapeType.Cylinder} has a large convex radius. Consider using a {ShapeType.Capsule} instead.");
+                L10n.Tr($"Target {ShapeType.Cylinder} has a large convex radius. Consider using a {ShapeType.Capsule} instead.", null);
             public static readonly string CylinderSphereSuggestion =
-                L10n.Tr($"Target {ShapeType.Cylinder} has a large convex radius and its diameter is equal to its height. Consider using a {ShapeType.Sphere} instead.");
+                L10n.Tr($"Target {ShapeType.Cylinder} has a large convex radius and its diameter is equal to its height. Consider using a {ShapeType.Sphere} instead.", null);
 
             public static readonly GUIStyle Button =
                 new GUIStyle(EditorStyles.miniButton) { padding = new RectOffset() };
@@ -161,11 +161,19 @@ namespace Unity.Physics.Editor
 
             HashUtility.Initialize();
 
-            m_NumImplicitStatic = targets.Cast<PhysicsShapeAuthoring>().Count(
-                shape => shape.GetPrimaryBody() == shape.gameObject
-                && shape.GetComponent<PhysicsBodyAuthoring>() == null
-                && shape.GetComponent<Rigidbody>() == null
-            );
+            int numImplicitStatic = 0;
+            foreach (var t in targets)
+            {
+                var shape = t as PhysicsShapeAuthoring;
+                if (shape && shape.GetPrimaryBody() == shape.gameObject
+                    && shape.GetComponent<PhysicsBodyAuthoring>() == null
+                    && shape.GetComponent<Rigidbody>() == null)
+                {
+                    numImplicitStatic++;
+                }
+            }
+
+            m_NumImplicitStatic = numImplicitStatic;
 
             Undo.undoRedoPerformed += Repaint;
         }
@@ -183,6 +191,7 @@ namespace Unity.Physics.Editor
                 m_DropDown.CloseWithoutUndo();
         }
 
+        [NoAutoStaticsCleanup]
         class PreviewMeshData : IDisposable
         {
             [BurstCompile]
@@ -363,7 +372,7 @@ namespace Unity.Physics.Editor
             {
                 var repaintSceneViews = false;
 
-                foreach (var job in m_PreviewJobsOutput.Keys.ToArray()) // TODO: don't allocate on heap
+                foreach (var job in m_PreviewJobsOutput.Keys)
                 {
                     // repaint scene views to indicate progress if most recent preview job is still in the queue
                     var mostRecentlyScheduledJob = m_MostRecentlyScheduledJob.Equals(job);
@@ -774,8 +783,8 @@ namespace Unity.Physics.Editor
 
             static class Content
             {
-                public static readonly string ApplyLabel = L10n.Tr("Apply");
-                public static readonly string CancelLabel = L10n.Tr("Cancel");
+                public static readonly string ApplyLabel = L10n.Tr("Apply", null);
+                public static readonly string CancelLabel = L10n.Tr("Cancel", null);
             }
 
             bool m_ApplyChanges;
@@ -788,7 +797,7 @@ namespace Unity.Physics.Editor
             )
             {
                 var window = CreateInstance<FitToRenderMeshesDropDown>();
-                window.titleContent = EditorGUIUtility.TrTextContent(title);
+                window.titleContent = L10n.TextContent(title, null, null, null);
                 window.m_UndoGroup = Undo.GetCurrentGroup();
                 window.m_MinimumSkinnedVertexWeight = minimumSkinnedVertexWeight;
                 var size = new Vector2(

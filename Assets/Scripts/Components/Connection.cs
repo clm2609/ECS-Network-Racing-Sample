@@ -1,4 +1,4 @@
-using Unity.NetCode;
+using Unity.Netcode;
 
 namespace Unity.Entities.Racing.Common
 {

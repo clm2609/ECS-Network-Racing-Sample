@@ -12,19 +12,19 @@ namespace Unity.Physics.Editor
     {
         static class Content
         {
-            public static readonly GUIContent MassLabel = EditorGUIUtility.TrTextContent("Mass");
-            public static readonly GUIContent CenterOfMassLabel = EditorGUIUtility.TrTextContent(
+            public static readonly GUIContent MassLabel = L10n.TextContent("Mass", null, null, null);
+            public static readonly GUIContent CenterOfMassLabel = L10n.TextContent(
                 "Center of Mass", "Center of mass in the space of this body's transform."
-            );
-            public static readonly GUIContent InertiaTensorLabel = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent InertiaTensorLabel = L10n.TextContent(
                 "Inertia Tensor", "Resistance to angular motion about each axis of rotation."
-            );
-            public static readonly GUIContent OrientationLabel = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent OrientationLabel = L10n.TextContent(
                 "Orientation", "Orientation of the body's inertia tensor in the space of its transform."
-            );
-            public static readonly GUIContent AdvancedLabel = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent AdvancedLabel = L10n.TextContent(
                 "Advanced", "Advanced options"
-            );
+, null, null            );
         }
 
         #pragma warning disable 649
@@ -40,6 +40,7 @@ namespace Unity.Physics.Editor
         [AutoPopulate] SerializedProperty m_CenterOfMass;
         [AutoPopulate] SerializedProperty m_Orientation;
         [AutoPopulate] SerializedProperty m_InertiaTensor;
+        [AutoPopulate] SerializedProperty m_SolverType;
         [AutoPopulate] SerializedProperty m_WorldIndex;
         [AutoPopulate] SerializedProperty m_CustomTags;
         #pragma warning restore 649
@@ -92,6 +93,7 @@ namespace Unity.Physics.Editor
             if (showAdvanced)
             {
                 ++EditorGUI.indentLevel;
+                EditorGUILayout.PropertyField(m_SolverType);
                 EditorGUILayout.PropertyField(m_WorldIndex);
                 if (m_MotionType.intValue != (int)BodyMotionType.Static)
                 {

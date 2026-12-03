@@ -1,4 +1,4 @@
-using Unity.NetCode;
+
 
 namespace Unity.Entities.Racing.Common
 {
@@ -16,7 +16,7 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct Skin : IComponentData
     {
-        [GhostField] public int Id;
+        [Unity.Netcode.GhostField] public int Id;
         public bool NeedUpdate;
         public Entity VisualCar;
     }

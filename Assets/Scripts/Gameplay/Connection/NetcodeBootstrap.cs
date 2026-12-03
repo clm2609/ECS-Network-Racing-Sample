@@ -1,4 +1,4 @@
-﻿using Unity.NetCode;
+﻿
 using UnityEngine.SceneManagement;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -22,7 +22,7 @@ namespace Unity.Entities.Racing.Gameplay
     /// The bootstrap needs to extend `ClientServerBootstrap`, there can only be one class extending it in the project
     /// </summary>
     [UnityEngine.Scripting.Preserve]
-    public class NetCodeBootstrap : ClientServerBootstrap
+    public class NetCodeBootstrap : Unity.Netcode.ClientServerBootstrap
     {
         public override bool Initialize(string defaultWorldName)
         {

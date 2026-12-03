@@ -1,10 +1,10 @@
 using System.Runtime.InteropServices;
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 
 namespace Unity.Entities.Racing.Gameplay
 {
-    [UpdateInGroup(typeof(GhostInputSystemGroup), OrderFirst = true)]
+    [UpdateInGroup(typeof(Unity.Netcode.GhostInputSystemGroup), OrderFirst = true)]
     [WorldSystemFilter(WorldSystemFilterFlags.ClientSimulation)]
     public partial class InputClientInitializerSystem : SystemBase
     {
@@ -15,7 +15,7 @@ namespace Unity.Entities.Racing.Gameplay
         {
             RequireForUpdate(GetEntityQuery(
                 ComponentType.ReadOnly<CarInput>(),
-                ComponentType.ReadOnly<GhostOwnerIsLocal>(),
+                ComponentType.ReadOnly<Unity.Netcode.GhostOwnerIsLocal>(),
                 ComponentType.Exclude<PlayerGameInput>()));
 
             m_GameInput = new GameInput();

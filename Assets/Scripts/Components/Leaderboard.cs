@@ -1,5 +1,5 @@
 ﻿using Unity.Collections;
-using Unity.NetCode;
+
 
 namespace Unity.Entities.Racing.Common
 {
@@ -8,9 +8,9 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct LeaderboardData : IBufferElementData
     {
-        [GhostField] public int Rank;
-        [GhostField] public FixedString128Bytes Name;
-        [GhostField] public float Time;
-        [GhostField] public int Ping;
+        [Unity.Netcode.GhostField] public int Rank;
+        [Unity.Netcode.GhostField] public FixedString128Bytes Name;
+        [Unity.Netcode.GhostField] public float Time;
+        [Unity.Netcode.GhostField] public int Ping;
     }
 }

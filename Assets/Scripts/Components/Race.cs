@@ -1,4 +1,4 @@
-using Unity.NetCode;
+
 
 namespace Unity.Entities.Racing.Common
 {
@@ -21,11 +21,11 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct Race : IComponentData
     {
-        [GhostField] public RaceState State;
-        [GhostField] public int LapCount;
-        [GhostField] public int PlayersInRace;
-        [GhostField] public int PlayersFinished;
-        [GhostField] public float CurrentTimer;
+        [Unity.Netcode.GhostField] public RaceState State;
+        [Unity.Netcode.GhostField] public int LapCount;
+        [Unity.Netcode.GhostField] public int PlayersInRace;
+        [Unity.Netcode.GhostField] public int PlayersFinished;
+        [Unity.Netcode.GhostField] public float CurrentTimer;
         
         public RaceState LastState;
         public float CountDownTimer;

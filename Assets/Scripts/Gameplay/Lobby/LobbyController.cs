@@ -1,6 +1,6 @@
 using Unity.Burst;
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -16,7 +16,7 @@ namespace Unity.Entities.Racing.Gameplay
         public void OnCreate(ref SystemState state)
         {
             m_PlayerReadyQuery = state.GetEntityQuery(ComponentType.ReadOnly<PlayersReadyRPC>(),
-                ComponentType.ReadOnly<ReceiveRpcCommandRequest>());
+                ComponentType.ReadOnly<Unity.Netcode.ReceiveRpcCommandRequest>());
             state.RequireForUpdate(m_PlayerReadyQuery);
             state.RequireForUpdate<Race>();
         }
@@ -93,7 +93,7 @@ namespace Unity.Entities.Racing.Gameplay
         public void OnCreate(ref SystemState state)
         {
             m_CancelPlayerReadyQuery = state.GetEntityQuery(ComponentType.ReadOnly<CancelPlayerReadyRPC>(),
-                ComponentType.ReadOnly<ReceiveRpcCommandRequest>());
+                ComponentType.ReadOnly<Unity.Netcode.ReceiveRpcCommandRequest>());
             state.RequireForUpdate(m_CancelPlayerReadyQuery);
             state.RequireForUpdate<Race>();
         }
@@ -143,7 +143,7 @@ namespace Unity.Entities.Racing.Gameplay
             var index = 0;
             foreach (var (car, reset) 
                      in Query<RefRO<Player>, RefRW<Reset>>()
-                         .WithAll<GhostOwner>()
+                         .WithAll<Unity.Netcode.GhostOwner>()
                          .WithAll<Player>()
                          .WithAll<Rank>())
             {

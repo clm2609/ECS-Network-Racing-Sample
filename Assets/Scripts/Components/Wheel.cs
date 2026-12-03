@@ -1,6 +1,6 @@
 using System;
 using Unity.Mathematics;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Transforms;
 
 namespace Unity.Entities.Racing.Common

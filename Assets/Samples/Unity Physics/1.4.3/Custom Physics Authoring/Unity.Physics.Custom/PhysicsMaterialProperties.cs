@@ -1,5 +1,6 @@
 using System;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Unity.Physics.Authoring
@@ -17,9 +18,6 @@ namespace Unity.Physics.Authoring
         PhysicsCategoryTags BelongsTo { get; set; }
 
         PhysicsCategoryTags CollidesWith { get; set; }
-
-        // TODO: Enable Mass Factors?
-        // TODO: Surface Velocity?
 
         CustomPhysicsMaterialTags CustomTags { get; set; }
     }
@@ -51,6 +49,7 @@ namespace Unity.Physics.Authoring
         public Material.CombinePolicy CombineMode;
     }
 
+    [Serializable]
     abstract class OverridableValue<T> where T : struct
     {
         public bool Override { get => m_Override; set => m_Override = value; }
@@ -84,7 +83,7 @@ namespace Unity.Physics.Authoring
     }
 
     [Serializable]
-    class OverridablePhysicsMaterialFlag : OverridableValue<PhysicsMaterialFlag> { }
+    class OverridablePhysicsMaterialFlag : OverridableValue<PhysicsMaterialFlag> {}
 
     [Serializable]
     class OverridableCategoryTags : OverridableValue<PhysicsCategoryTags> {}
@@ -92,7 +91,7 @@ namespace Unity.Physics.Authoring
     [Serializable]
     class OverridableCustomMaterialTags : OverridableValue<CustomPhysicsMaterialTags> {}
 
-    [Serializable]
+    [Serializable][NoAutoStaticsCleanup]
     class PhysicsMaterialProperties : IInheritPhysicsMaterialProperties, ISerializationCallbackReceiver
     {
         public PhysicsMaterialProperties(bool supportsTemplate) => m_SupportsTemplate = supportsTemplate;

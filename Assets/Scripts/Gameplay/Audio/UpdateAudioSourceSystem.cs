@@ -1,7 +1,7 @@
 ﻿using Unity.Burst;
 using Unity.Entities.Racing.Common;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Physics;
 using Unity.Transforms;
 using static Unity.Entities.SystemAPI;
@@ -19,7 +19,7 @@ namespace Unity.Entities.Racing.Gameplay
         {
             foreach (var (car, entity) in Query<RefRO<Player>>()
                          .WithAll<AudioSourceTag>()
-                         .WithAll<GhostOwner>()
+                         .WithAll<Unity.Netcode.GhostOwner>()
                          .WithAll<Player>()
                          .WithAll<Rank>().WithEntityAccess())
             {
@@ -36,7 +36,7 @@ namespace Unity.Entities.Racing.Gameplay
 
             var ecb = new EntityCommandBuffer(state.WorldUpdateAllocator);
             foreach (var (car, entity) in Query<RefRO<Player>>()
-                         .WithAll<GhostOwner>()
+                         .WithAll<Unity.Netcode.GhostOwner>()
                          .WithAll<Player>()
                          .WithAll<Rank>().WithEntityAccess()
                          .WithNone<AudioSourceTag>())
@@ -119,7 +119,7 @@ namespace Unity.Entities.Racing.Gameplay
         {
             foreach (var (car, entity) in Query<RefRO<Player>>()
                          .WithAll<AudioSourceTag>()
-                         .WithAll<GhostOwner>()
+                         .WithAll<Unity.Netcode.GhostOwner>()
                          .WithAll<Player>()
                          .WithAll<Rank>().WithEntityAccess())
             {

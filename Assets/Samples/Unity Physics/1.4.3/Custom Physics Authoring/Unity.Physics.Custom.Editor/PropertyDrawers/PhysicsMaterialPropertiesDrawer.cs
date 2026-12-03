@@ -10,43 +10,47 @@ namespace Unity.Physics.Editor
     {
         static class Content
         {
-            public static readonly GUIContent AdvancedGroupFoldout = EditorGUIUtility.TrTextContent("Advanced");
-            public static readonly GUIContent BelongsToLabel = EditorGUIUtility.TrTextContent(
+            public static readonly GUIContent AdvancedGroupFoldout = L10n.TextContent("Advanced", null, null, null);
+            public static readonly GUIContent BelongsToLabel = L10n.TextContent(
                 "Belongs To",
                 "Specifies the categories to which this object belongs."
-            );
-            public static readonly GUIContent CollidesWithLabel = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent CollidesWithLabel = L10n.TextContent(
                 "Collides With",
                 "Specifies the categories of objects with which this object will collide, " +
                 "or with which it will raise events if intersecting a trigger."
-            );
+, null, null            );
             public static readonly GUIContent CollisionFilterGroupFoldout =
-                EditorGUIUtility.TrTextContent("Collision Filter");
+                L10n.TextContent("Collision Filter", null, null, null);
             public static readonly GUIContent CustomFlagsLabel =
-                EditorGUIUtility.TrTextContent("Custom Tags", "Specify custom tags to read at run-time.");
-            public static readonly GUIContent FrictionLabel = EditorGUIUtility.TrTextContent(
+                L10n.TextContent("Custom Tags", "Specify custom tags to read at run-time.", null, null);
+            public static readonly GUIContent FrictionLabel = L10n.TextContent(
                 "Friction",
                 "Specifies how resistant the body is to motion when sliding along other surfaces, " +
                 "as well as what value should be used when colliding with an object that has a different value."
-            );
-            public static readonly GUIContent RestitutionLabel = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent RestitutionLabel = L10n.TextContent(
                 "Restitution",
                 "Specifies how bouncy the object will be when colliding with other surfaces, " +
                 "as well as what value should be used when colliding with an object that has a different value."
-            );
-            public static readonly GUIContent CollisionResponseLabel = EditorGUIUtility.TrTextContent(
+, null, null            );
+            public static readonly GUIContent SolverTypeLabel = L10n.TextContent(
+                "Solver Type",
+                "Specifies type of solver to use for calculating contact forces during collisions with this material."
+, null, null            );
+            public static readonly GUIContent CollisionResponseLabel = L10n.TextContent(
                 "Collision Response",
                 "Specifies whether the shape should collide normally, raise trigger events when intersecting other shapes, " +
                 "collide normally and raise notifications of collision events with other shapes, " +
                 "or completely ignore collisions (but still move and intercept queries)."
-            );
+, null, null            );
 
-            public static readonly GUIContent DetailedStaticMeshCollisionLabel = EditorGUIUtility.TrTextContent(
-               "Detailed Static Mesh Collision",
-               "When enabled, this option processes contact detection for dynamic objects colliding with static colliders " +
-               "across both the current and next frame. This helps predict and refine collision accuracy, reducing the " +
-               "likelihood of ghost collisions. Disable this if detailed precision is not required, as it may impact performance."
-           );
+            public static readonly GUIContent DetailedStaticMeshCollisionLabel = L10n.TextContent(
+                "Detailed Static Mesh Collision",
+                "When enabled, this option processes contact detection for dynamic objects colliding with static colliders " +
+                "across both the current and next frame. This helps predict and refine collision accuracy, reducing the " +
+                "likelihood of ghost collisions. Disable this if detailed precision is not required, as it may impact performance."
+, null, null            );
         }
 
         const string k_CollisionFilterGroupKey = "m_BelongsToCategories";
@@ -101,13 +105,13 @@ namespace Unity.Physics.Editor
             if (property.FindPropertyRelative("m_SupportsTemplate").boolValue)
                 height += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
 
-            // m_Friction, m_Restitution
+            // m_Friction, m_Restitution, m_SolverType
             FindToggleAndValueProperties(property, templateValueProperty, "m_CollisionResponse", out _, out var collisionResponse);
             // Check if regular collider
             CollisionResponsePolicy collisionResponseEnum = (CollisionResponsePolicy)collisionResponse.intValue;
             if (collisionResponseEnum == CollisionResponsePolicy.Collide ||
                 collisionResponseEnum == CollisionResponsePolicy.CollideRaiseCollisionEvents)
-                height += 2f * (EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing);
+                height += 3f * (EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing);
 
             return height;
         }
@@ -174,7 +178,7 @@ namespace Unity.Physics.Editor
                 position.y = position.yMax + EditorGUIUtility.standardVerticalSpacing;
                 position.height = EditorGUIUtility.singleLineHeight;
                 DisplayOverridableProperty(position, Content.RestitutionLabel, toggle, restitution, templateAssigned);
-            }
+           }
 
             // collision filter group
             var collisionFilterGroup = property.FindPropertyRelative(k_CollisionFilterGroupKey);

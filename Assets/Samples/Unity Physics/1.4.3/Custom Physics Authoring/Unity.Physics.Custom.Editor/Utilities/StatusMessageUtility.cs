@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Unity.Physics.Authoring;
 using UnityEditor;
 using UnityEngine;
@@ -42,11 +41,11 @@ namespace Unity.Physics.Editor
                     return MessageType.None;
                 case 1:
                     statusMessage =
-                        L10n.Tr("Target will be un-parented during the conversion process in order to take part in physics simulation.");
+                        L10n.Tr("Target will be un-parented during the conversion process in order to take part in physics simulation.", null);
                     return MessageType.Warning;
                 default:
                     statusMessage =
-                        L10n.Tr("One or more targets will be un-parented during the conversion process in order to take part in physics simulation.");
+                        L10n.Tr("One or more targets will be un-parented during the conversion process in order to take part in physics simulation.", null);
                     return MessageType.Warning;
             }
         }
@@ -56,30 +55,51 @@ namespace Unity.Physics.Editor
         )
         {
             statusMessage = string.Empty;
-            if (matrixStates.Contains(MatrixState.NotValidTRS))
+
+            bool containsNotValidTRS = false;
+            bool containsZeroScale = false;
+            bool containsNonUniformScale = false;
+
+            foreach (var state in matrixStates)
+            {
+                switch (state)
+                {
+                    case MatrixState.NonUniformScale:
+                        containsNonUniformScale = true;
+                        break;
+                    case MatrixState.NotValidTRS:
+                        containsNotValidTRS = true;
+                        break;
+                    case MatrixState.ZeroScale:
+                        containsZeroScale = true;
+                        break;
+                }
+            }
+
+            if (containsNotValidTRS)
             {
                 statusMessage = L10n.Tr(
                     matrixStates.Count == 1
                     ? "Target's local-to-world matrix is not a valid transformation."
                     : "One or more targets' local-to-world matrices are not valid transformations."
-                );
+                , null);
                 return MessageType.Error;
             }
 
-            if (matrixStates.Contains(MatrixState.ZeroScale))
+            if (containsZeroScale)
             {
                 statusMessage =
-                    L10n.Tr(matrixStates.Count == 1 ? "Target has zero scale." : "One or more targets has zero scale.");
+                    L10n.Tr(matrixStates.Count == 1 ? "Target has zero scale." : "One or more targets has zero scale.", null);
                 return MessageType.Warning;
             }
 
-            if (matrixStates.Contains(MatrixState.NonUniformScale))
+            if (containsNonUniformScale)
             {
                 statusMessage = L10n.Tr(
                     matrixStates.Count == 1
                     ? "Target has non-uniform scale. Shape data will be transformed during conversion in order to bake scale into the run-time format."
                     : "One or more targets has non-uniform scale. Shape data will be transformed during conversion in order to bake scale into the run-time format."
-                );
+                , null);
                 return MessageType.Warning;
             }
 

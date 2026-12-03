@@ -1,6 +1,6 @@
 ﻿using Unity.Entities.Racing.Common;
 using Unity.Burst;
-using Unity.NetCode;
+
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -144,7 +144,7 @@ namespace Unity.Entities.Racing.Gameplay
             
             foreach (var (player, rank, lapProgress) 
                      in Query<RefRO<Player>,RefRO<Rank>,RefRO<LapProgress>>()
-                         .WithAll<GhostOwner>()
+                         .WithAll<Unity.Netcode.GhostOwner>()
                          .WithAll<LocalUser>())
             {
                 HUDController.Instance.SetPosition(rank.ValueRO.Value, race.PlayersInRace);

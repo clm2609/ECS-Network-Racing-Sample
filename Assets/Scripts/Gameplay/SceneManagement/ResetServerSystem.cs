@@ -1,6 +1,6 @@
 using Unity.Entities.Racing.Common;
 using Unity.Burst;
-using Unity.NetCode;
+
 using Unity.Scenes;
 using UnityEngine;
 using static Unity.Entities.SystemAPI;
@@ -20,7 +20,7 @@ namespace Unity.Entities.Racing.Gameplay
         {
             m_query = state.GetEntityQuery(ComponentType.ReadOnly<ResetServerOnDisconnect>());
             m_subSceneQuery = state.GetEntityQuery(ComponentType.ReadOnly<SceneReference>());
-            m_networkStreamQuery = state.GetEntityQuery(ComponentType.ReadOnly<NetworkStreamConnection>());
+            m_networkStreamQuery = state.GetEntityQuery(ComponentType.ReadOnly<Unity.Netcode.NetworkStreamConnection>());
             state.RequireForUpdate(m_query);
         }
 

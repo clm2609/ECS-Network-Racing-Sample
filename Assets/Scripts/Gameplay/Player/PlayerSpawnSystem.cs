@@ -1,7 +1,7 @@
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using UnityEngine;
 using static Unity.Entities.SystemAPI;
@@ -13,7 +13,7 @@ namespace Unity.Entities.Racing.Gameplay
     {
         public void OnCreate(ref SystemState state)
         {
-            state.RequireForUpdate<NetworkStreamInGame>();
+            state.RequireForUpdate<Unity.Netcode.NetworkStreamInGame>();
         }
         
         public void OnUpdate(ref SystemState state)
@@ -24,7 +24,7 @@ namespace Unity.Entities.Racing.Gameplay
                 name = "Player";
             }
             
-            var requestSpawnEntity = state.EntityManager.CreateEntity(typeof(SendRpcCommandRequest));
+            var requestSpawnEntity = state.EntityManager.CreateEntity(typeof(Unity.Netcode.SendRpcCommandRequest));
             state.EntityManager.AddComponentData(requestSpawnEntity,
                 new SpawnPlayerRequest
                 {
@@ -40,7 +40,7 @@ namespace Unity.Entities.Racing.Gameplay
     /// Gets the connection and spawn the player
     /// </summary>
     [WorldSystemFilter(WorldSystemFilterFlags.ServerSimulation)]
-    [UpdateInGroup(typeof(GhostSimulationSystemGroup))]
+    [UpdateInGroup(typeof(Unity.Netcode.GhostSimulationSystemGroup))]
     public partial struct PlayerSpawnSystem : ISystem
     {
         [BurstCompile]
@@ -59,12 +59,12 @@ namespace Unity.Entities.Racing.Gameplay
             var spawnPointBuffer = GetSingletonBuffer<SpawnPoint>(true);
             var skinBuffer = GetSingletonBuffer<SkinElement>(true);
             foreach (var (request,receiveRpcCommandRequest, entity)
-                     in Query<RefRO<SpawnPlayerRequest>, RefRO<ReceiveRpcCommandRequest>>().WithEntityAccess())
+                     in Query<RefRO<SpawnPlayerRequest>, RefRO<Unity.Netcode.ReceiveRpcCommandRequest>>().WithEntityAccess())
             {
                 commandBuffer.DestroyEntity(entity);
 
                 var entityNetwork = receiveRpcCommandRequest.ValueRO.SourceConnection;
-                var networkId = state.EntityManager.GetComponentData<NetworkId>(entityNetwork);
+                var networkId = state.EntityManager.GetComponentData<Unity.Netcode.NetworkId>(entityNetwork);
                 Debug.Log($"Spawning player for connection {networkId.Value}");
 
                 // Instantiate the Car Base for this skin
@@ -72,7 +72,7 @@ namespace Unity.Entities.Racing.Gameplay
 
                 // The network ID owner must be set on the ghost owner component on the players
                 // this is used internally for example to set up the CommandTarget properly
-                commandBuffer.SetComponent(player, new GhostOwner {NetworkId = networkId.Value});
+                commandBuffer.SetComponent(player, new Unity.Netcode.GhostOwner {NetworkId = networkId.Value});
                 var name = request.ValueRO.Name;
                 name = name == "" ? $"Player{networkId.Value}" : name;
                 commandBuffer.SetComponent(player, new PlayerName {Name = name});

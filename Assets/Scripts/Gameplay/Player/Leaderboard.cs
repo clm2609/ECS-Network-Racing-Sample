@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -79,7 +79,7 @@ namespace Unity.Entities.Racing.Gameplay
                              RefRO<Rank>,
                              RefRO<Player>, 
                              RefRW<LapProgress>,
-                             RefRO<GhostOwner>>())
+                             RefRO<Unity.Netcode.GhostOwner>>())
             {
                 var ping = 0;
 
@@ -88,7 +88,7 @@ namespace Unity.Entities.Racing.Gameplay
                 {
                     var time = lapProgress.ValueRO.ArrivalTime - race.InitialTime;
                     foreach (var (networkId, networkSnapshotAck) 
-                             in Query<RefRO<NetworkId>, RefRO<NetworkSnapshotAck>>())
+                             in Query<RefRO<Unity.Netcode.NetworkId>, RefRO<Unity.Netcode.NetworkSnapshotAck>>())
                     {
                         if (ghostOwner.ValueRO.NetworkId == networkId.ValueRO.Value)
                         {
@@ -109,7 +109,7 @@ namespace Unity.Entities.Racing.Gameplay
                 
                 if (player.ValueRO.HasFinished && !lapProgress.ValueRO.HasArrived && !lapProgress.ValueRO.AddedToLeaderboard)
                 {
-                    foreach (var (networkId, networkSnapshotAck) in Query<RefRO<NetworkId>, RefRO<NetworkSnapshotAck>>())
+                    foreach (var (networkId, networkSnapshotAck) in Query<RefRO<Unity.Netcode.NetworkId>, RefRO<Unity.Netcode.NetworkSnapshotAck>>())
                     {
                         if (ghostOwner.ValueRO.NetworkId == networkId.ValueRO.Value)
                         {

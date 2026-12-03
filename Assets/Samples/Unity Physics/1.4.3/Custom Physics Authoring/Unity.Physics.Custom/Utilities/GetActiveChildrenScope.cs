@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityComponent = UnityEngine.Component;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Unity.Physics.Authoring
 {
+    [NoAutoStaticsCleanup]
     public struct GetActiveChildrenScope<T> : IDisposable where T : UnityComponent
     {
         static readonly List<PhysicsShapeAuthoring> s_PhysicsShapes = new List<PhysicsShapeAuthoring>(8);

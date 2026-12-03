@@ -1,7 +1,7 @@
 using Unity.Entities.Racing.Common;
 using Unity.Burst;
 using Unity.Collections;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using static Unity.Entities.SystemAPI;
 
@@ -34,7 +34,7 @@ namespace Unity.Entities.Racing.Gameplay
             foreach (var (localToWorld, entity) in Query<RefRO<LocalToWorld>>()
                          .WithAll<Player>()
                          .WithAll<Rank>()
-                         .WithAll<GhostOwner>().WithEntityAccess())
+                         .WithAll<Unity.Netcode.GhostOwner>().WithEntityAccess())
             {
                 PlayerInfoController.Instance.UpdateNamePosition(entity, localToWorld.ValueRO.Position);
             }

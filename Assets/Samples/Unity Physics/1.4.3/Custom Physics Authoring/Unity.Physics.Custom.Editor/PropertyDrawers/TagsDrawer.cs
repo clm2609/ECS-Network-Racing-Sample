@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Unity.Physics.Authoring;
 using UnityEditor;
 using UnityEngine;
@@ -10,12 +9,12 @@ namespace Unity.Physics.Editor
     {
         static class Styles
         {
-            public static readonly string EverythingName = L10n.Tr("Everything");
-            public static readonly string MixedName = L10n.Tr("Mixed...");
-            public static readonly string NothingName = L10n.Tr("Nothing");
+            public static readonly string EverythingName = L10n.Tr("Everything", null);
+            public static readonly string MixedName = L10n.Tr("Mixed...", null);
+            public static readonly string NothingName = L10n.Tr("Nothing", null);
 
             public static readonly string MultipleAssetsTooltip =
-                L10n.Tr("Multiple {0} assets found. UI will display labels defined in {1}.");
+                L10n.Tr("Multiple {0} assets found. UI will display labels defined in {1}.", null);
 
             public static readonly GUIContent MultipleAssetsWarning =
                 new GUIContent { image = EditorGUIUtility.Load("console.warnicon") as Texture };
@@ -25,16 +24,23 @@ namespace Unity.Physics.Editor
         protected abstract string DefaultCategoryName { get; }
         internal string FirstChildPropertyPath { get; set; } // TODO: remove when all usages of bool[] are migrated
 
-        string DefaultFormatString => L10n.Tr($"(Undefined {DefaultCategoryName})");
+        string DefaultFormatString => L10n.Tr($"(Undefined {DefaultCategoryName})", null);
 
         string[] DefaultOptions =>
             m_DefaultOptions ?? (
-                m_DefaultOptions =
-                    Enumerable.Range(0, MaxNumCategories)
-                        .Select(i => string.Format(DefaultFormatString, i))
-                        .ToArray()
+                m_DefaultOptions = CreateDefaultOptions()
             );
         string[] m_DefaultOptions;
+
+        string[] CreateDefaultOptions()
+        {
+            var options = new string[MaxNumCategories];
+            for (int i = 0; i < MaxNumCategories; i++)
+            {
+                options[i] = string.Format(DefaultFormatString, i);
+            }
+            return options;
+        }
 
         string[] GetOptions()
         {
@@ -42,13 +48,21 @@ namespace Unity.Physics.Editor
                 return m_Options;
 
             var guids = AssetDatabase.FindAssets($"t:{typeof(T).Name}");
-            m_NamesAssets = guids
-                .Select(AssetDatabase.GUIDToAssetPath)
-                .Select(AssetDatabase.LoadAssetAtPath<T>)
-                .Where(c => c != null)
-                .ToArray();
 
-            m_Options = m_NamesAssets.FirstOrDefault()?.TagNames.ToArray() ?? DefaultOptions;
+            var assetsList = new List<T>();
+            for (int i = 0; i < guids.Length; i++)
+            {
+                var assetPath = AssetDatabase.GUIDToAssetPath(guids[i]);
+                var asset = AssetDatabase.LoadAssetAtPath<T>(assetPath);
+                if (asset != null)
+                {
+                    assetsList.Add(asset);
+                }
+            }
+            m_NamesAssets = assetsList.ToArray();
+
+            m_Options = m_NamesAssets.Length > 0 ? new List<string>(m_NamesAssets[0].TagNames).ToArray() : DefaultOptions;
+
             for (var i = 0; i < m_Options.Length; ++i)
             {
                 if (string.IsNullOrEmpty(m_Options[i]))
@@ -126,7 +140,7 @@ namespace Unity.Physics.Editor
             if (
                 EditorGUI.DropdownButton(
                     controlPosition,
-                    EditorGUIUtility.TrTempContent(GetButtonLabel(value, options)),
+                    L10n.TempContent(GetButtonLabel(value, options), null),
                     FocusType.Passive,
                     EditorStyles.popup
                 )
@@ -168,7 +182,7 @@ namespace Unity.Physics.Editor
                 {
                     var callbackValue = option;
                     menu.AddItem(
-                        EditorGUIUtility.TrTextContent(options[option]),
+                        L10n.TextContent(options[option], null, null, null),
                         ((1 << option) & value) != 0,
                         args =>
                         {
@@ -186,7 +200,7 @@ namespace Unity.Physics.Editor
                 menu.AddSeparator(string.Empty);
 
                 menu.AddItem(
-                    EditorGUIUtility.TrTempContent($"Edit {ObjectNames.NicifyVariableName(typeof(T).Name)}"),
+                    L10n.TempContent($"Edit {ObjectNames.NicifyVariableName(typeof(T).Name)}", null),
                     false,
                     () =>
                     {
@@ -216,10 +230,22 @@ namespace Unity.Physics.Editor
                 {
                     position.width = EditorGUIUtility.singleLineHeight;
                     position.x = controlPosition.xMax + EditorGUIUtility.standardVerticalSpacing;
+
+                    // Find first non-null asset name
+                    string firstAssetName = null;
+                    for (int i = 0; i < m_NamesAssets.Length; i++)
+                    {
+                        if (m_NamesAssets[i] != null)
+                        {
+                            firstAssetName = m_NamesAssets[i].name;
+                            break;
+                        }
+                    }
+
                     Styles.MultipleAssetsWarning.tooltip = string.Format(
                         Styles.MultipleAssetsTooltip,
                         ObjectNames.NicifyVariableName(typeof(T).Name),
-                        m_NamesAssets.FirstOrDefault(n => n != null)?.name
+                        firstAssetName
                     );
                     GUIStyle.none.Draw(position, Styles.MultipleAssetsWarning, id);
                 }

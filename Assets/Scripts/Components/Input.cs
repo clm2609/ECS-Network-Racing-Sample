@@ -1,10 +1,10 @@
 using System;
 using System.Runtime.InteropServices;
-using Unity.NetCode;
+
 
 namespace Unity.Entities.Racing.Common
 {
-    public struct CarInput : IInputComponentData
+    public struct CarInput : Unity.Netcode.IInputComponentData
     {
         public float Break;
         public float Handbreak;

@@ -1,5 +1,5 @@
 ﻿using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -12,7 +12,7 @@ namespace Unity.Entities.Racing.Gameplay
     {
         public void OnCreate(ref SystemState state)
         {
-            state.RequireForUpdate<NetworkId>();
+            state.RequireForUpdate<Unity.Netcode.NetworkId>();
             state.RequireForUpdate<Race>();
         }
 
@@ -21,18 +21,18 @@ namespace Unity.Entities.Racing.Gameplay
             var race = GetSingleton<Race>();
             if (race.State is RaceState.StartingRaceAutomatically) // TODO: replace with component tag
             {
-                if (TryGetSingleton<NetworkId>(out var carNetworkId))
+                if (TryGetSingleton<Unity.Netcode.NetworkId>(out var carNetworkId))
                 {
-                    foreach (var ghostOwner in Query<RefRO<GhostOwner>>()
+                    foreach (var ghostOwner in Query<RefRO<Unity.Netcode.GhostOwner>>()
                                  .WithAll<Player>()
                                  .WithAll<Rank>()
-                                 .WithAll<GhostOwner>())
+                                 .WithAll<Unity.Netcode.GhostOwner>())
                     {
                         if (ghostOwner.ValueRO.NetworkId == carNetworkId.Value)
                         {
                             state.Enabled = false;
                             state.EntityManager.CreateEntity(typeof(PlayersReadyRPC),
-                                typeof(SendRpcCommandRequest));
+                                typeof(Unity.Netcode.SendRpcCommandRequest));
                         }
                     }
                 }

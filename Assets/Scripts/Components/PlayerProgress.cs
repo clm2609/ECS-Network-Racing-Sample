@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Unity.Burst;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 
 namespace Unity.Entities.Racing.Common
 {
@@ -10,13 +10,13 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct LapProgress : IComponentData
     {
-        [GhostField] public int CurrentCheckPoint;
-        [GhostField] public int LapCount;
-        [GhostField] public int CurrentLap;
-        [GhostField] public float3 LastCheckPointPosition;
-        [GhostField] public bool AddedToLeaderboard;
-        [GhostField] public float CelebrationIdleDelay;
-        [GhostField] public double ArrivalTime;
+        [Unity.Netcode.GhostField] public int CurrentCheckPoint;
+        [Unity.Netcode.GhostField] public int LapCount;
+        [Unity.Netcode.GhostField] public int CurrentLap;
+        [Unity.Netcode.GhostField] public float3 LastCheckPointPosition;
+        [Unity.Netcode.GhostField] public bool AddedToLeaderboard;
+        [Unity.Netcode.GhostField] public float CelebrationIdleDelay;
+        [Unity.Netcode.GhostField] public double ArrivalTime;
 
         public int NextPointId => CurrentCheckPoint + 1;
 
@@ -87,6 +87,6 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct Rank : IComponentData
     {
-        [GhostField] public int Value;
+        [Unity.Netcode.GhostField] public int Value;
     }
 }

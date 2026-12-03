@@ -1,7 +1,7 @@
 ﻿using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using UnityEngine;
 using static Unity.Entities.SystemAPI;
 
@@ -16,16 +16,16 @@ namespace Unity.Entities.Racing.Gameplay
         [BurstCompile]
         public void OnCreate(ref SystemState state)
         {
-            state.RequireForUpdate<NetworkId>();
+            state.RequireForUpdate<Unity.Netcode.NetworkId>();
         }
 
         [BurstCompile]
         public void OnUpdate(ref SystemState state)
         {
-            var id = GetSingleton<NetworkId>();
+            var id = GetSingleton<Unity.Netcode.NetworkId>();
             var ecb = new EntityCommandBuffer(Allocator.TempJob);
             foreach (var (ghostOwner, entity) in 
-                     Query<RefRO<GhostOwner>>()
+                     Query<RefRO<Unity.Netcode.GhostOwner>>()
                          .WithAll<Player>()
                          .WithAll<Rank>()
                          .WithNone<LocalUser>().WithEntityAccess())

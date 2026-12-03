@@ -1,6 +1,6 @@
 ﻿using Unity.Burst;
 using Unity.Collections;
-using Unity.NetCode;
+
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -23,8 +23,8 @@ namespace Unity.Entities.Racing.Gameplay
 
         public void OnCreate(ref SystemState state)
         {
-            state.RequireForUpdate<NetworkStreamInGame>();
-            m_PlayerQuery = state.GetEntityQuery(ComponentType.ReadOnly<GhostOwnerIsLocal>(),
+            state.RequireForUpdate<Unity.Netcode.NetworkStreamInGame>();
+            m_PlayerQuery = state.GetEntityQuery(ComponentType.ReadOnly<Unity.Netcode.GhostOwnerIsLocal>(),
                 ComponentType.Exclude<VivoxConnectionStatus>());
             state.RequireForUpdate(m_PlayerQuery);
         }
@@ -37,7 +37,7 @@ namespace Unity.Entities.Racing.Gameplay
                 return;
 
             var cmdBuffer = new EntityCommandBuffer(Allocator.Temp);
-            foreach (var (local, entity) in Query<RefRO<GhostOwnerIsLocal>>()
+            foreach (var (local, entity) in Query<RefRO<Unity.Netcode.GhostOwnerIsLocal>>()
                          .WithNone<VivoxConnectionStatus>()
                          .WithEntityAccess())
             {

@@ -1,11 +1,13 @@
 using System;
 using Unity.Mathematics;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
 namespace Unity.Physics.Editor
 {
+    [NoAutoStaticsCleanup]
     class PhysicsCapsuleBoundsHandle : CapsuleBoundsHandle
     {
         static PhysicsBoundsHandleUtility.Corner[] s_Corners = new PhysicsBoundsHandleUtility.Corner[8];

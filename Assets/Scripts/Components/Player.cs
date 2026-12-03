@@ -1,6 +1,6 @@
 using Unity.Collections;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Physics;
 using Unity.Properties;
 using Unity.Transforms;
@@ -21,7 +21,7 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct PlayerName : IComponentData
     {
-        [GhostField] public FixedString64Bytes Name;
+        [Unity.Netcode.GhostField] public FixedString64Bytes Name;
     }
 
     /// <summary>
@@ -49,10 +49,10 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct Reset : IComponentData
     {
-        [GhostField] public float3 TargetPosition;
-        [GhostField] public quaternion TargetRotation;
-        [GhostField] public bool Wheels;
-        [GhostField] public bool Transform;
+        [Unity.Netcode.GhostField] public float3 TargetPosition;
+        [Unity.Netcode.GhostField] public quaternion TargetRotation;
+        [Unity.Netcode.GhostField] public bool Wheels;
+        [Unity.Netcode.GhostField] public bool Transform;
         
         public void ResetVehicle()
         {
@@ -72,7 +72,7 @@ namespace Unity.Entities.Racing.Common
     /// </summary>
     public struct Player : IComponentData
     {
-        [GhostField] public PlayerState State;
+        [Unity.Netcode.GhostField] public PlayerState State;
         public bool StartingRace => State == PlayerState.StartingRace;
         public bool InRace => State == PlayerState.Race;
         public bool HasFinished => State == PlayerState.Finished;

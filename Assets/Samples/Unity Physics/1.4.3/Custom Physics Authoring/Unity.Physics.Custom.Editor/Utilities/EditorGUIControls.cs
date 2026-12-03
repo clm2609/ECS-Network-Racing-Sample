@@ -1,15 +1,13 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using Unity.Mathematics;
-using Unity.Physics.Authoring;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 
 namespace Unity.Physics.Editor
 {
-    [InitializeOnLoad]
+    [InitializeOnLoad][NoAutoStaticsCleanup]
     static class EditorGUIControls
     {
         static EditorGUIControls()
@@ -20,7 +18,7 @@ namespace Unity.Physics.Editor
 
         static class Styles
         {
-            public static readonly string CompatibilityWarning = L10n.Tr("Not compatible with {0}.");
+            public static readonly string CompatibilityWarning = L10n.Tr("Not compatible with {0}.", null);
         }
 
         public static void DisplayCompatibilityWarning(Rect position, GUIContent label, string incompatibleType)

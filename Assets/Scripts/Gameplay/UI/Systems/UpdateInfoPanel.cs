@@ -1,6 +1,6 @@
 using Unity.Entities.Racing.Common;
 using Unity.Burst;
-using Unity.NetCode;
+
 using UnityEngine;
 
 namespace Unity.Entities.Racing.Gameplay
@@ -16,7 +16,7 @@ namespace Unity.Entities.Racing.Gameplay
         private EntityQuery m_NumberOfPlayersQuery;
         private EntityQuery m_NetworkIDComponentQuery;
 
-        private NetworkSnapshotAck m_PingData;
+        private Unity.Netcode.NetworkSnapshotAck m_PingData;
 
         #region UpdateFPS
 
@@ -49,7 +49,7 @@ namespace Unity.Entities.Racing.Gameplay
             m_DeltaTime = 0.0F;
             m_FPS = 0.0F;
             m_NumberOfPlayersQuery = state.GetEntityQuery(ComponentType.ReadOnly<LapProgress>());
-            m_NetworkIDComponentQuery = state.GetEntityQuery(ComponentType.ReadOnly<NetworkId>());
+            m_NetworkIDComponentQuery = state.GetEntityQuery(ComponentType.ReadOnly<Unity.Netcode.NetworkId>());
         }
 
         private float UpdateFPS()
@@ -72,13 +72,13 @@ namespace Unity.Entities.Racing.Gameplay
             if (!state.EntityManager.Exists(playerEntity))
                 return;
 
-            var owner = state.EntityManager.GetComponentData<GhostOwner>(playerEntity);
+            var owner = state.EntityManager.GetComponentData<Unity.Netcode.GhostOwner>(playerEntity);
             var networkIdEntities = m_NetworkIDComponentQuery.ToEntityArray(state.WorldUpdateAllocator);
             foreach (var entity in networkIdEntities)
             {
-                var networkIdComponent = state.EntityManager.GetComponentData<NetworkId>(entity);
+                var networkIdComponent = state.EntityManager.GetComponentData<Unity.Netcode.NetworkId>(entity);
                 if (owner.NetworkId == networkIdComponent.Value)
-                    m_PingData = state.EntityManager.GetComponentData<NetworkSnapshotAck>(entity);
+                    m_PingData = state.EntityManager.GetComponentData<Unity.Netcode.NetworkSnapshotAck>(entity);
             }
 
             if (m_DeltaTime + Time.unscaledDeltaTime > 1.0 / m_UpdateRateSeconds)

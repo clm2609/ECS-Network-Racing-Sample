@@ -1,6 +1,6 @@
 using System.Linq;
 using Unity.Entities.Racing.Common;
-using Unity.NetCode;
+
 using Unity.Networking.Transport;
 using UnityEngine;
 using System.Net;
@@ -20,9 +20,9 @@ namespace Unity.Entities.Racing.Gameplay
         public static void StartClientServer(string port)
         {
             IsTryingToConnect = true;
-            if (ClientServerBootstrap.RequestedPlayType != ClientServerBootstrap.PlayType.ClientAndServer)
+            if (Unity.Netcode.ClientServerBootstrap.RequestedPlayType != Unity.Netcode.ClientServerBootstrap.PlayType.ClientAndServer)
             {
-                Debug.LogError($"Creating client/server worlds is not allowed if playmode is set to {ClientServerBootstrap.RequestedPlayType}");
+                Debug.LogError($"Creating client/server worlds is not allowed if playmode is set to {Unity.Netcode.ClientServerBootstrap.RequestedPlayType}");
                 return;
             }
 
@@ -32,8 +32,8 @@ namespace Unity.Entities.Racing.Gameplay
             if (m_Client != null && m_Client.IsCreated)
                 m_Client.Dispose();
 
-            m_Server = ClientServerBootstrap.CreateServerWorld("ServerWorld");
-            m_Client = ClientServerBootstrap.CreateClientWorld("ClientWorld");
+            m_Server = Unity.Netcode.ClientServerBootstrap.CreateServerWorld("ServerWorld");
+            m_Client = Unity.Netcode.ClientServerBootstrap.CreateClientWorld("ClientWorld");
 
             //Destroy the local simulation world to avoid the game scene to be loaded into it
             //This prevent rendering (rendering from multiple world with presentation is not greatly supported)
@@ -46,14 +46,14 @@ namespace Unity.Entities.Racing.Gameplay
 
             var networkEndpoint = NetworkEndpoint.AnyIpv4.WithPort(ParsePortOrDefault(port));
             {
-                using var drvQuery = m_Server.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-                drvQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW.Listen(networkEndpoint);
+                using var drvQuery = m_Server.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+                drvQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW.Listen(networkEndpoint);
             }
 
             networkEndpoint = NetworkEndpoint.LoopbackIpv4.WithPort(ParsePortOrDefault(port));
             {
-                using var drvQuery = m_Client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-                drvQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW.Connect(m_Client.EntityManager, networkEndpoint);
+                using var drvQuery = m_Client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+                drvQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW.Connect(m_Client.EntityManager, networkEndpoint);
             }
         }
 
@@ -65,7 +65,7 @@ namespace Unity.Entities.Racing.Gameplay
         public static void ConnectToServer(string ip, string port)
         {
             IsTryingToConnect = true;
-            var client = ClientServerBootstrap.CreateClientWorld("ClientWorld");
+            var client = Unity.Netcode.ClientServerBootstrap.CreateClientWorld("ClientWorld");
             
             DestroyLocalSimulationWorld();
             
@@ -75,8 +75,8 @@ namespace Unity.Entities.Racing.Gameplay
             
             var networkEndpoint = NetworkEndpoint.Parse(ip, ParsePortOrDefault(port));
             {
-                using var drvQuery = client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<NetworkStreamDriver>());
-                drvQuery.GetSingletonRW<NetworkStreamDriver>().ValueRW.Connect(client.EntityManager, networkEndpoint);
+                using var drvQuery = client.EntityManager.CreateEntityQuery(ComponentType.ReadWrite<Unity.Netcode.NetworkStreamDriver>());
+                drvQuery.GetSingletonRW<Unity.Netcode.NetworkStreamDriver>().ValueRW.Connect(client.EntityManager, networkEndpoint);
             }
         }
 

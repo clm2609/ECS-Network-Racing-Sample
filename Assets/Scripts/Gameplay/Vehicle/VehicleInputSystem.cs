@@ -2,28 +2,28 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities.Racing.Common;
 using Unity.Mathematics;
-using Unity.NetCode;
+
 using Unity.Vehicles;
 using UnityEngine;
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.Entities.Racing.Gameplay
 {
-    [UpdateInGroup(typeof(GhostInputSystemGroup))]
+    [UpdateInGroup(typeof(Unity.Netcode.GhostInputSystemGroup))]
     [BurstCompile(CompileSynchronously = false, DisableDirectCall = true, FloatMode = FloatMode.Default, FloatPrecision = FloatPrecision.Standard, DisableSafetyChecks = false)]
     public partial struct CarInputSystem : ISystem
     {
         public void OnCreate(ref SystemState state)
         {
             state.RequireForUpdate<CarInput>();
-            state.RequireForUpdate<NetworkId>();
+            state.RequireForUpdate<Unity.Netcode.NetworkId>();
         }
         
         public void OnUpdate(ref SystemState state)
         {
-            var networkId = GetSingleton<NetworkId>().Value;
+            var networkId = GetSingleton<Unity.Netcode.NetworkId>().Value;
 
-            foreach (var (input, owner, playerInput) in Query<RefRW<CarInput>, RefRO<GhostOwner>, RefRO<PlayerGameInput>>())
+            foreach (var (input, owner, playerInput) in Query<RefRW<CarInput>, RefRO<Unity.Netcode.GhostOwner>, RefRO<PlayerGameInput>>())
             {
                 if (owner.ValueRO.NetworkId != networkId )
                 {
@@ -66,9 +66,9 @@ namespace Unity.Entities.Racing.Gameplay
     /// For more information, see the Vehicle package documentation: 
     /// https://docs.unity3d.com/Packages/com.unity.vehicles@0.1/manual/networking.html
     /// </summary>
-    [UpdateInGroup(typeof(PredictedSimulationSystemGroup), OrderFirst = true)]
-    [UpdateBefore(typeof(PredictedFixedStepSimulationSystemGroup))]
-    [UpdateAfter(typeof(CopyCommandBufferToInputSystemGroup))]
+    [UpdateInGroup(typeof(Unity.Netcode.PredictedSimulationSystemGroup), OrderFirst = true)]
+    [UpdateBefore(typeof(Unity.Netcode.PredictedFixedStepSimulationSystemGroup))]
+    [UpdateAfter(typeof(Unity.Netcode.CopyCommandBufferToInputSystemGroup))]
     [UpdateBefore(typeof(VehicleControlPredictionSystem))]
     [BurstCompile]
     public partial struct ProcessVehicleWheelsInputSystem : ISystem
